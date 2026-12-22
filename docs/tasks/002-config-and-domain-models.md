@@ -26,14 +26,18 @@ Tests: defaults, env override + cast, invalid values rejected, key hidden in rep
 - Document(doc_id non-empty, text, title="")
 - Chunk(doc_id, chunk_id non-empty, text, n_tokens >= 0)
 - SearchFilters(max_tokens > 0 | None)
-- SearchRequest(query stripped, min length 1; mode=hybrid; top_k 1..100 = 10;
+- SearchRequest(query stripped, length 1..500; mode=hybrid; top_k 1..50 = 10;
   rerank_depth 1..100 = 50; filters | None), extra="forbid"
+  query max_length=500 is a security limit: it protects the embedding model from huge inputs.
 - RetrieverRanks(bm25, dense: 1-based int | None)
 - SearchResult(doc_id, chunk_id, text, score, ranks)
 - StageTimings(embed, dense, sparse, fusion, rerank: float >= 0 | None; total: float >= 0)
 - SearchResponse(mode, results, timings_ms)
-Tests: defaults, query validation, enum/bounds/extra rejected, Chunk validation, frozen,
+Tests: defaults, query validation (empty, whitespace-only, 501 chars rejected; 500 accepted),
+enum/bounds/extra rejected (top_k 0 and 51), Chunk validation, frozen,
 JSON dump matches the API contract shape.
+Tech Lead review 2026-12-22: query max 500 and top_k 1..50 confirmed; SearchFilters,
+extra="forbid", StageTimings None for stages not run, and the JSON contract test accepted.
 
 ## Out of scope
 chunk_id format, point-id derivation, ports, routes, services.
