@@ -47,11 +47,13 @@ Source of truth: docs/PRD.md (requirements) and docs/architecture.md (design). R
 - Tests that need real Qdrant or real models are marked @pytest.mark.integration and are not run by default.
 - Every new behavior gets a test. Run the tests before opening a PR.
 
-## 8. Commands (planned, filled in as they become available)
-- Install: uv sync
-- Tests: uv run pytest
-- Lint and format: uv run ruff check . && uv run ruff format .
-- Types: uv run mypy src
+## 8. Commands
+- Sync the environment: uv sync
+- Unit tests: uv run pytest
+- Integration tests (need Qdrant or real models): uv run pytest -m integration
+- Lint: uv run ruff check .
+- Format: uv run ruff format .   (check only: uv run ruff format --check .)
+- Types: uv run mypy
 
 ## 9. Never
 - Never commit secrets, .env files, tokens, datasets or model weights. FiQA is downloaded by a script.
