@@ -27,10 +27,14 @@ Source of truth: docs/PRD.md (requirements) and docs/architecture.md (design). R
 - Two short questions for the Tech Lead to check understanding.
 
 ## 5. Architecture rules
-- Layout: src/hybrid_search/{api,services,domain,ingestion,retrieval,adapters}, plus tests/ and eval/.
+- Layout: src/hybrid_search/{api,services,domain,ingestion,retrieval,adapters,commands}, plus
+  config.py, ports.py, tests/ and eval/.
 - Dependency direction: api -> services -> retrieval/ingestion -> ports (typing.Protocol).
   adapters/ implement the ports. retrieval/ and services/ never import qdrant_client or model libraries.
-- Ports: Embedder, SparseEncoder, VectorStore, Reranker, Chunker.
+- ports.py holds every port and imports nothing heavy (no model libraries, no qdrant_client).
+- Composition roots wire adapters to ports: main.py (API) and commands/ (CLI, python -m ...).
+  Nothing else imports adapters/.
+- Ports: Embedder, SparseEncoder, VectorStore, Reranker, Chunker, TokenCounter.
 - All settings go through config.py (pydantic-settings, env vars). No hard-coded URLs, model names or secrets.
 - Every stored point has doc_id and chunk_id. Point IDs are derived from chunk_id (idempotent ingestion).
 - Metrics are computed at document level: deduplicate chunks by doc_id first.

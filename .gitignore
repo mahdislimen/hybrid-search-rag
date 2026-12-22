@@ -18,8 +18,9 @@ dist/
 .env.*
 !.env.example
 
-# Data and models: downloaded by scripts, never committed
-data/
+# Data and models: downloaded by scripts, never committed.
+# /data/ is anchored to the repo root, so docs/data/ (generated reports) stays tracked.
+/data/
 models/
 .cache/
 *.snapshot
