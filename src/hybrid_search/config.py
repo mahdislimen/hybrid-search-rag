@@ -4,6 +4,7 @@ This is the only module allowed to hold default URLs and model names (CLAUDE.md 
 """
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -22,6 +23,12 @@ class Settings(BaseSettings):
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     rrf_k: int = Field(default=60, gt=0)
     rerank_depth: int = Field(default=50, gt=0)
+
+    # Dataset (task 003). data/ is gitignored: FiQA is downloaded, never committed.
+    data_dir: Path = Path("data")
+    fiqa_url: str = "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/fiqa.zip"
+    # MD5 published by BEIR (github.com/beir-cellar/beir, "Available Datasets" table).
+    fiqa_md5: str = "17918ed23cd04fb15047f73e6c3bd9d9"
 
     @field_validator("qdrant_api_key", mode="before")
     @classmethod

@@ -1,6 +1,7 @@
 """Unit tests for config.Settings: defaults, env overrides, validation, secrets."""
 
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
@@ -15,6 +16,9 @@ ENV_VARS = [
     "RERANKER_MODEL",
     "RRF_K",
     "RERANK_DEPTH",
+    "DATA_DIR",
+    "FIQA_URL",
+    "FIQA_MD5",
 ]
 
 
@@ -42,6 +46,9 @@ def test_defaults_without_env() -> None:
     assert s.reranker_model == "cross-encoder/ms-marco-MiniLM-L-6-v2"
     assert s.rrf_k == 60
     assert s.rerank_depth == 50
+    assert s.data_dir == Path("data")
+    assert s.fiqa_url.endswith("/BEIR/datasets/fiqa.zip")
+    assert s.fiqa_md5 == "17918ed23cd04fb15047f73e6c3bd9d9"
 
 
 def test_env_overrides_and_casts(monkeypatch: pytest.MonkeyPatch) -> None:
