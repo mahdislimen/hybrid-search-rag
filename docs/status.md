@@ -11,4 +11,7 @@ Legend: Proposed · Approved · Implemented · Tested · Deployed
 | Project scaffold (uv, layout, tooling) | Tested | 2026-12-22 | Task 001: uv, src layout, pytest/ruff/mypy, smoke test |
 | Task 002: config + domain models | Tested | 2026-12-22 | docs/tasks/002-config-and-domain-models.md, split in 002a + 002b |
 | Task 002a: config (pydantic-settings) | Tested | 2026-12-22 | src/hybrid_search/config.py, 7 unit tests (PR #3) |
-| Task 002b: domain models | Tested | 2026-12-22 | src/hybrid_search/domain/models.py, query max 500, top_k 1..50 |
+| Task 002b: domain models | Tested | 2026-12-22 | src/hybrid_search/domain/models.py, query max 500, top_k 1..50 (PR #4) |
+| Task 003: FiQA loader + length stats | Approved | 2026-12-23 | docs/tasks/003-fiqa-loader-and-length-stats.md (P5-D12, P5-D13), split in 003a + 003b |
+| Task 003a: FiQA download + corpus loader | Tested | 2026-12-23 | ingestion/download.py (MD5 verified), ingestion/loader.py; real run: 57,638 docs |
+| Task 003b: TokenCounter + length stats | Approved | 2026-12-23 | Next; also updates CLAUDE.md §5 + architecture.md (ports.py, commands/) |
