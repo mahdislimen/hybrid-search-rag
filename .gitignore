@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+*.egg-info/
+
+# Virtual environment (managed by uv)
+.venv/
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Data and models: downloaded by scripts, never committed
+data/
+models/
+.cache/
+*.snapshot
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
