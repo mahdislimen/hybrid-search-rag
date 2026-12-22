@@ -37,17 +37,19 @@ flowchart TB
 
 ## Package layout (src/hybrid_search/)
 - main.py — FastAPI app factory
-- config.py — pydantic-settings (EMBEDDING_MODEL, RERANKER_MODEL, QDRANT_URL, RRF_K, RERANK_DEPTH, ...)
+- config.py — pydantic-settings (EMBEDDING_MODEL, RERANKER_MODEL, QDRANT_URL, RRF_K, RERANK_DEPTH, DATA_DIR, ...)
+- ports.py — every port (typing.Protocol), no heavy imports
+- commands/ — CLI composition roots (python -m ...), e.g. fiqa_length_stats.py
 - api/ — routes: POST /search, GET /health
 - services/search_service.py — orchestrates a search for a given mode, measures stage latencies
 - domain/ — Pydantic models: Document, Chunk, SearchRequest, SearchResult, SearchResponse
-- ingestion/ — loader.py, length_stats.py, chunker.py (Chunker: NoChunker, RecursiveChunker), pipeline.py
+- ingestion/ — download.py, loader.py, length_stats.py, chunker.py (Chunker: NoChunker, RecursiveChunker), pipeline.py
 - retrieval/ — dense.py, sparse.py, fusion.py (own RRF), rerank.py, dedup.py
-- adapters/ — embedder (Embedder + bge adapter), reranker (Reranker + cross-encoder adapter), qdrant_store.py
+- adapters/ — implementations of the ports in ports.py: hf_tokenizer.py (TokenCounter), embedder (bge), reranker (cross-encoder), qdrant_store.py
 - eval/ (repo root) — load queries + qrels, run each mode through SearchService, write the metrics table (CSV + Markdown)
 
 ## Ports (typing.Protocol)
-Embedder.embed_documents / embed_query · SparseEncoder.encode · Reranker.rerank(query, candidates) · VectorStore.upsert / search_dense / search_sparse / search_fused · Chunker.split(document)
+Embedder.embed_documents / embed_query · SparseEncoder.encode · Reranker.rerank(query, candidates) · VectorStore.upsert / search_dense / search_sparse / search_fused · Chunker.split(document) · TokenCounter.count(text)
 
 ## Qdrant data model
 Collection `fiqa`: named dense vector `dense` (384, cosine) + sparse vector `bm25` (IDF modifier).
